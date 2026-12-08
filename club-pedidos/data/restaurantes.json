@@ -1,0 +1,136 @@
+{
+  "club": {
+    "nombre": "Club",
+    "moneda": "USD",
+    "zonaHoraria": "America/Panama",
+    "etiquetaUbicacion": "Mesa o ubicación (ej. Mesa 12, Piscina, Cancha 3)"
+  },
+  "restaurantes": [
+    {
+      "id": "parrilla",
+      "nombre": "La Parrilla",
+      "descripcion": "Carnes a la brasa y acompañantes",
+      "emoji": "🥩",
+      "pin": "1111",
+      "impresora": null,
+      "categorias": [
+        {
+          "nombre": "Platos fuertes",
+          "productos": [
+            { "id": "par-entrana", "nombre": "Entraña 10 oz", "descripcion": "Con chimichurri y una guarnición", "precio": 18.5 },
+            { "id": "par-pollo", "nombre": "Pollo a la brasa", "descripcion": "Medio pollo marinado", "precio": 12 },
+            { "id": "par-hamburguesa", "nombre": "Hamburguesa de la casa", "descripcion": "8 oz, queso cheddar, papas fritas", "precio": 11.5 }
+          ]
+        },
+        {
+          "nombre": "Acompañantes",
+          "productos": [
+            { "id": "par-papas", "nombre": "Papas fritas", "descripcion": "", "precio": 3.5 },
+            { "id": "par-ensalada", "nombre": "Ensalada verde", "descripcion": "", "precio": 4 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sushi",
+      "nombre": "Sushi Bar",
+      "descripcion": "Rollos, nigiri y poke",
+      "emoji": "🍣",
+      "pin": "2222",
+      "impresora": null,
+      "categorias": [
+        {
+          "nombre": "Rollos",
+          "productos": [
+            { "id": "sus-california", "nombre": "California roll", "descripcion": "8 piezas", "precio": 9 },
+            { "id": "sus-spicy", "nombre": "Spicy tuna roll", "descripcion": "8 piezas", "precio": 11 },
+            { "id": "sus-tempura", "nombre": "Tempura roll", "descripcion": "8 piezas", "precio": 10.5 }
+          ]
+        },
+        {
+          "nombre": "Bowls",
+          "productos": [
+            { "id": "sus-poke", "nombre": "Poke de salmón", "descripcion": "Arroz, salmón, aguacate, edamame", "precio": 13.5 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pizzeria",
+      "nombre": "Pizzería",
+      "descripcion": "Pizzas al horno y pastas",
+      "emoji": "🍕",
+      "pin": "3333",
+      "impresora": null,
+      "categorias": [
+        {
+          "nombre": "Pizzas",
+          "productos": [
+            { "id": "piz-margarita", "nombre": "Margarita", "descripcion": "12 pulgadas", "precio": 10 },
+            { "id": "piz-pepperoni", "nombre": "Pepperoni", "descripcion": "12 pulgadas", "precio": 12 },
+            { "id": "piz-hawaiana", "nombre": "Hawaiana", "descripcion": "12 pulgadas", "precio": 12 }
+          ]
+        },
+        {
+          "nombre": "Pastas",
+          "productos": [
+            { "id": "piz-bolognesa", "nombre": "Spaghetti a la bolognesa", "descripcion": "", "precio": 11 },
+            { "id": "piz-alfredo", "nombre": "Fettuccine Alfredo", "descripcion": "", "precio": 11 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cafeteria",
+      "nombre": "Cafetería",
+      "descripcion": "Café, desayunos y postres",
+      "emoji": "☕",
+      "pin": "4444",
+      "impresora": null,
+      "categorias": [
+        {
+          "nombre": "Bebidas",
+          "productos": [
+            { "id": "caf-americano", "nombre": "Café americano", "descripcion": "", "precio": 2.5 },
+            { "id": "caf-cappuccino", "nombre": "Cappuccino", "descripcion": "", "precio": 3.5 },
+            { "id": "caf-jugo", "nombre": "Jugo natural", "descripcion": "Naranja, piña o sandía", "precio": 3.5 }
+          ]
+        },
+        {
+          "nombre": "Comida",
+          "productos": [
+            { "id": "caf-sandwich", "nombre": "Sándwich de jamón y queso", "descripcion": "", "precio": 6 },
+            { "id": "caf-croissant", "nombre": "Croissant", "descripcion": "", "precio": 3 },
+            { "id": "caf-brownie", "nombre": "Brownie", "descripcion": "", "precio": 3.5, "disponible": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bar-piscina",
+      "nombre": "Bar de la Piscina",
+      "descripcion": "Bebidas, cocteles y snacks",
+      "emoji": "🍹",
+      "pin": "5555",
+      "impresora": null,
+      "categorias": [
+        {
+          "nombre": "Bebidas",
+          "productos": [
+            { "id": "bar-limonada", "nombre": "Limonada", "descripcion": "Natural o de hierbabuena", "precio": 3 },
+            { "id": "bar-soda", "nombre": "Soda", "descripcion": "", "precio": 2 },
+            { "id": "bar-cerveza", "nombre": "Cerveza nacional", "descripcion": "", "precio": 3.5 },
+            { "id": "bar-mojito", "nombre": "Mojito", "descripcion": "", "precio": 7 }
+          ]
+        },
+        {
+          "nombre": "Snacks",
+          "productos": [
+            { "id": "bar-nachos", "nombre": "Nachos con queso", "descripcion": "", "precio": 7.5 },
+            { "id": "bar-alitas", "nombre": "Alitas BBQ", "descripcion": "10 piezas", "precio": 10 }
+          ]
+        }
+      ]
+    }
+  ]
+}

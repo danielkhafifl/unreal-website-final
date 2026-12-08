@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pago (prueba)</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="barra"><a href="/" class="marca">Pago</a></header>
+  <main id="app"><p class="suave">Cargando…</p></main>
+  <script src="/comun.js"></script>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const id = q.get('id'), t = q.get('t');
+    const app = document.getElementById('app');
+    const irAlPedido = () => location.replace(`/pedido.html?id=${encodeURIComponent(id)}&t=${encodeURIComponent(t)}`);
+
+    (async () => {
+      try {
+        const p = await api(`/api/pedidos/${encodeURIComponent(id)}?t=${encodeURIComponent(t)}`);
+        if (p.estado !== 'pendiente_pago') return irAlPedido();
+        app.innerHTML = `
+          <div class="aviso-prueba">MODO DE PRUEBA: aquí irá la pasarela de pago real. No se cobra dinero.</div>
+          <h1>${esc(p.restaurante.emoji)} ${esc(p.restaurante.nombre)}</h1>
+          <div class="tarjeta">
+            ${p.items.map((i) => `<div class="fila"><span>${i.cantidad} × ${esc(i.nombre)}</span><span>${dinero(i.subtotal)}</span></div>`).join('')}
+            <div class="fila total"><span>Total a pagar</span><span>${dinero(p.total)}</span></div>
+          </div>
+          <div id="error" class="error" role="alert"></div>
+          <button id="pagar" class="btn btn-primario btn-bloque" style="margin-top:16px">Pagar ${dinero(p.total)} (simulado)</button>`;
+        document.getElementById('pagar').onclick = async (e) => {
+          e.target.disabled = true;
+          try {
+            await api('/api/pagos/simulado/confirmar', { method: 'POST', body: { id, t } });
+            irAlPedido();
+          } catch (err) {
+            document.getElementById('error').textContent = err.message;
+            e.target.disabled = false;
+          }
+        };
+      } catch (err) {
+        app.innerHTML = `<p class="error">${esc(err.message)}</p>`;
+      }
+    })();
+  </script>
+</body>
+</html>

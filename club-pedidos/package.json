@@ -1,0 +1,13 @@
+{
+  "name": "club-pedidos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pedidos en línea para los restaurantes del club: menú, pago, impresión en cocina y aviso al cliente.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

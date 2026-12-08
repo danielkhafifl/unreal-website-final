@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f5132">
+  <title>Mi pedido</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="barra"><a href="/" class="marca">← Menú</a></header>
+  <main id="app"><p class="suave">Cargando tu pedido…</p></main>
+  <script src="/comun.js"></script>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const id = q.get('id'), t = q.get('t');
+    const app = document.getElementById('app');
+    let estadoAnterior = null;
+
+    const PASOS = [
+      ['pagado', 'Pedido recibido en cocina'],
+      ['preparando', 'En preparación'],
+      ['listo', '¡Listo para recoger!'],
+      ['entregado', 'Entregado'],
+    ];
+
+    function render(p) {
+      if (p.estado === 'pendiente_pago') {
+        app.innerHTML = `
+          <h1>Pago pendiente</h1>
+          <p class="suave">Tu pedido se envía a la cocina en cuanto se confirme el pago.</p>`;
+        return;
+      }
+      const idx = PASOS.findIndex(([e]) => e === p.estado);
+      const listo = p.estado === 'listo';
+      app.innerHTML = `
+        ${listo ? `
+          <div class="listo-banner">
+            <h2>¡Tu pedido está listo!</h2>
+            <div class="numero-grande">#${p.numero}</div>
+            <div>${esc(p.restaurante.nombre)}</div>
+          </div>` : `
+          <h1>Pedido #${p.numero}</h1>
+          <p class="suave">${esc(p.restaurante.emoji)} ${esc(p.restaurante.nombre)} · ${esc(p.ubicacion)}</p>`}
+        <ol class="pasos">
+          ${PASOS.map(([e, texto], i) => `
+            <li class="${i < idx || (i === idx && e === 'entregado') ? 'hecho' : i === idx ? 'actual hecho' : ''}">
+              <span class="punto">${i <= idx ? '✓' : i + 1}</span><span>${texto}</span>
+            </li>`).join('')}
+        </ol>
+        ${p.estado !== 'entregado' && 'Notification' in window && Notification.permission === 'default'
+          ? `<button id="avisos" class="btn btn-bloque">🔔 Activar aviso en este teléfono</button>` : ''}
+        <h2>Detalle</h2>
+        <div class="tarjeta">
+          ${p.items.map((i) => `<div class="fila"><span>${i.cantidad} × ${esc(i.nombre)}</span><span>${dinero(i.subtotal)}</span></div>`).join('')}
+          ${p.nota ? `<div class="nota-item">Nota: ${esc(p.nota)}</div>` : ''}
+          <div class="fila total"><span>Total pagado</span><span>${dinero(p.total)}</span></div>
+        </div>
+        <p class="suave" style="text-align:center;margin-top:16px">Deja esta página abierta: se actualiza sola.</p>`;
+      const b = document.getElementById('avisos');
+      if (b) b.onclick = () => Notification.requestPermission().then(() => render(p));
+    }
+
+    function avisarListo(p) {
+      sonar(3);
+      if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try { new Notification('¡Tu pedido está listo!', { body: `${p.restaurante.nombre} · Pedido #${p.numero}` }); } catch {}
+      }
+    }
+
+    function conectar() {
+      const ev = new EventSource(`/api/pedidos/${encodeURIComponent(id)}/eventos?t=${encodeURIComponent(t)}`);
+      ev.addEventListener('estado', (e) => {
+        const p = JSON.parse(e.data);
+        if (p.estado === 'listo' && estadoAnterior && estadoAnterior !== 'listo') avisarListo(p);
+        estadoAnterior = p.estado;
+        document.title = p.estado === 'listo' ? '✅ ¡Pedido listo!' : `Pedido #${p.numero ?? ''}`;
+        render(p);
+        if (p.estado === 'entregado') ev.close();
+      });
+      ev.onerror = () => {
+        if (ev.readyState === EventSource.CLOSED) setTimeout(conectar, 5000);
+      };
+    }
+
+    api(`/api/pedidos/${encodeURIComponent(id)}?t=${encodeURIComponent(t)}`)
+      .then((p) => { estadoAnterior = p.estado; render(p); conectar(); })
+      .catch((err) => (app.innerHTML = `<p class="error">${esc(err.message)}</p>`));
+  </script>
+</body>
+</html>
